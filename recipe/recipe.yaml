@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: 4.11.0
+  version: 4.12.0
 
 package:
   name: phono3py
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/phono3py/phono3py-${{ version }}.tar.gz
-  sha256: e9964dbddff17c739df25b4aba18367605d3afaadcc593d7bfe766c062504ddb
+  sha256: cdcdb54dc443e515e0d9d4326514956945430826ac2911d6381d5c6606a382f0
 
 build:
   number: 0
