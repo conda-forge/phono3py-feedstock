@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: 4.11.0
+  version: 4.12.0
 
 package:
   name: phono3py
@@ -9,65 +9,45 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/phono3py/phono3py-${{ version }}.tar.gz
-  sha256: e9964dbddff17c739df25b4aba18367605d3afaadcc593d7bfe766c062504ddb
+  sha256: cdcdb54dc443e515e0d9d4326514956945430826ac2911d6381d5c6606a382f0
 
 build:
   number: 0
-  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -v
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
       - phono3py = phono3py.scripts.phono3py:run
+      - phono3py-init = phono3py.scripts.phono3py_init:run
       - phono3py-load = phono3py.scripts.phono3py_load:run
       - phono3py-coleigplot = phono3py.scripts.phono3py_coleigplot:run
       - phono3py-kaccum = phono3py.scripts.phono3py_kaccum:run
       - phono3py-kdeplot = phono3py.scripts.phono3py_kdeplot:run
 
 requirements:
-  build:
-    - if: build_platform != target_platform
-      then:
-        - python
-        - cross-python_${{ target_platform }}
-        - numpy
-    - ${{ compiler('c') }}
-    - ${{ compiler('cxx') }}
-    - ${{ stdlib("c") }}
-    - if: osx or arm64
-      then: llvm-openmp
-    - if: linux
-      then: libgomp
-    - pip
-    - scikit-build-core
-    - nanobind
-    - cmake
-    - if: not win
-      then: make
-      else: ninja
-    - setuptools_scm
   host:
-    - python
-    - numpy
+    - python ${{ python_min }}.*
     - pip
-    - scikit-build-core
-    - nanobind
-    - cmake
-    - if: not win
-      then: make
-      else: ninja
-    - setuptools_scm
+    - setuptools >=77
+    - setuptools-scm
   run:
-    - python
-    - phonopy >=4.11.0,<4.12.0
+    - python >=${{ python_min }}
+    - phonopy >=4.12.0,<4.13.0
+    - phonors >=0.9.0
 tests:
   - python:
       imports:
         - phono3py
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - files:
       source:
         - test
     requirements:
       run:
+        - python ${{ python_min }}.*
         - pytest
         - pip
     script:
