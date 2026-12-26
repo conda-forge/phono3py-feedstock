@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "4.15.0"
+  version: "4.16.0"
 
 package:
   name: phono3py
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/phono3py/phono3py-${{ version }}.tar.gz
-  sha256: bc3db488918209b0d69235fa6ca589ea5fb117878977a02c127092b5ae7dbb80
+  sha256: 9a3d4ef62043001b73da56ab53058d2cafb61dabc5de168b23d713b530c4440e
 
 build:
   number: 0
@@ -32,8 +32,8 @@ requirements:
     - setuptools-scm
   run:
     - python >=${{ python_min }}
-    - phonopy >=4.15.0,<4.16.0
-    - phonors >=0.9.1
+    - phonopy >=4.16.0,<4.17.0
+    - phonors >=0.10.0,<0.11
 tests:
   - python:
       imports:
